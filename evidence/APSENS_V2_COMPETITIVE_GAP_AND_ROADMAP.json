@@ -1,0 +1,77 @@
+{
+  "schema": "apsens.v2_competitive_gap_and_roadmap/1.0",
+  "title": "APSENS v2 Competitive Gap Analysis & Open-Source Expansion Plan",
+  "generated_utc": "2026-11-28T18:50:00+00:00",
+  "strategic_summary": "Global incumbents (Bently Nevada System 1, SKF Enlight, Emerson AMS, Siemens Senseye, Augury) win enterprise accounts through live SCADA polling, automated CMMS work orders, OEM bearing fault catalogs, multi-site dashboards, and certified analyst backing. APSENS v2 closes the highest-value operational gaps using battle-tested, read-only open-source components while preserving zero cloud lock-in, WDAC safety, and low local cost.",
+  "competitor_capabilities_we_do_not_have_yet": [
+    {
+      "gap_id": "GAP-01",
+      "area": "Live 24/7 SCADA & PLC Tag Polling",
+      "incumbents_doing_this": ["Bently Nevada System 1", "Siemens Senseye", "Emerson AMS"],
+      "what_apsens_v1_v5_does": "Offline file-drop ingestion (.csv, .mat, .txt, .wav, .xlsx).",
+      "v2_open_source_solution": "Read-only OPC-UA client (asyncua) + Read-only Modbus TCP poller (pymodbus) + optional MQTT Sparkplug B subscriber (paho-mqtt).",
+      "security_boundary": "Strictly read-only (get_value / read_holding_registers only). Zero PLC write or relay-trip commands in code."
+    },
+    {
+      "gap_id": "GAP-02",
+      "area": "Automated CMMS Work Orders & Mobile Alert Escalation",
+      "incumbents_doing_this": ["Siemens Senseye", "Bently Nevada System 1", "Emerson AMS", "Augury"],
+      "what_apsens_v1_v5_does": "Generates local ISO 13374 PDF/JSON reports and Windows desktop toast alerts.",
+      "v2_open_source_solution": "Pure-Python HMAC-SHA256 signed Webhook Dispatcher + n8n/REST templates connecting to SAP PM, IBM Maximo, Odoo Maintenance, OpenMAINT, SMTP Email, Microsoft Teams, and WhatsApp Business API.",
+      "security_boundary": "Outbound-only authenticated JSON webhooks with retry queue and dead-letter audit logging."
+    },
+    {
+      "gap_id": "GAP-03",
+      "area": "Exact Bearing Fault Frequency Pinpointing (BPFO / BPFI / BSF / FTF)",
+      "incumbents_doing_this": ["SKF Enlight", "Bently Nevada System 1", "Emerson AMS"],
+      "what_apsens_v1_v5_does": "Detects known faults and unseen open-set faults with top 5 physics drivers, but does not label exact bearing part geometry.",
+      "v2_open_source_solution": "Open bearing geometry JSON catalog (common SKF/FAG/Timken industrial series: 6200, 6300, 22200, NU/NJ) + scipy Hilbert-envelope harmonic peak matcher computing exact BPFO, BPFI, BSF, and FTF order ratios.",
+      "security_boundary": "100% pure NumPy/SciPy (zero new binary dependencies, WDAC-safe)."
+    },
+    {
+      "gap_id": "GAP-04",
+      "area": "Multi-Site Fleet Historian & Role-Based Dashboards",
+      "incumbents_doing_this": ["Siemens Senseye", "Augury", "SKF Enlight"],
+      "what_apsens_v1_v5_does": "Single-workstation local web UI (127.0.0.1:8765) and Batch Fleet Triage Board.",
+      "v2_open_source_solution": "Optional on-premise DuckDB/TimescaleDB + Grafana open-source dashboard pack reading APSENS JSON/Parquet outputs with Operator vs. Reliability Manager vs. Executive views.",
+      "security_boundary": "Runs on local plant LAN with zero mandatory external cloud upload."
+    },
+    {
+      "gap_id": "GAP-05",
+      "area": "Sales, Marketing & Human-in-the-Loop Commercial Trust",
+      "incumbents_doing_this": ["SKF (ISO 18436 remote analysts)", "Augury (outcome-backed HaaS)", "Senseye (integrator channel)"],
+      "what_apsens_v1_v5_does": "Direct research-led $0 Shadow-Mode Pilot and USD/NGN ROI brief.",
+      "v2_open_source_solution": "Partner with 1 to 2 local Nigerian ISO 18436 certified vibration analysts for second-opinion verification on critical alerts; package a white-label Bring-Your-Last-Failure replay kit for local oil-servicing channel partners.",
+      "security_boundary": "Human sign-off logged cryptographically in operator_shift_verdicts.json."
+    }
+  ],
+  "deliberate_non_goals": [
+    "API 670 hardwired millisecond turbine trip relays (e.g., Bently Nevada 3500 / Orbit 60). APSENS stays read-only advisory to preserve fast OT cybersecurity approval and zero trip liability.",
+    "Proprietary locked sensor hardware manufacturing. APSENS stays hardware-agnostic."
+  ],
+  "v2_build_sequence": [
+    {
+      "phase": "V2-Phase 1 (Immediate Post-Viability Priority)",
+      "modules": [
+        "engine/v2_bearing_fault_pinpointer.py (BPFO/BPFI/BSF/FTF catalog + Hilbert harmonic matcher)",
+        "engine/v2_webhook_dispatcher.py (HMAC-signed CMMS, Email SMTP, WhatsApp, and Teams alert router)"
+      ],
+      "why_first": "100% pure Python/NumPy/SciPy, zero new OT network permissions required, immediately boosts diagnostic clarity and maintenance actionability."
+    },
+    {
+      "phase": "V2-Phase 2 (Live Read-Only Plant Connectivity)",
+      "modules": [
+        "engine/v2_opcua_modbus_poller.py (read-only asyncua OPC-UA + pymodbus Modbus TCP + optional MQTT Sparkplug B)"
+      ],
+      "why_second": "Eliminates manual CSV exports once a partner site approves read-only LAN polling after the offline Shadow-Mode pilot."
+    },
+    {
+      "phase": "V2-Phase 3 (Multi-Site Fleet Scale & Channel Rollout)",
+      "modules": [
+        "Grafana + DuckDB/TimescaleDB on-premise fleet dashboard pack",
+        "ISO 18436 human-analyst review workflow & local partner channel kit"
+      ],
+      "why_third": "Scales proven single-plant deployments across multiple flowstations or GenCo units."
+    }
+  ]
+}

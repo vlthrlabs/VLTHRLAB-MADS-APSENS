@@ -1,0 +1,137 @@
+{
+  "schema": "apsens.ai_presenter_ground_truth/1.0",
+  "purpose": "Single authoritative, data-only fact sheet for an AI-assisted presenter answering live industry questions strictly from verified repository evidence.",
+  "generated_utc": "2026-11-28T18:50:00+00:00",
+  "product_identity": {
+    "name": "APSENS (Adaptive Problem Solving Experiential Navigation System)",
+    "organization": "VLTHR Lab (https://vlthrlab.app | vlthrlabs@gmail.com)",
+    "public_repository": "https://github.com/vlthrlabs/VLTHRLAB-MADS-APSENS",
+    "maturity_grade": "BUILT_SYSTEM (Ongoing Research Prototype - NOT yet a final commercial product)",
+    "current_stage_explanation": "APSENS is lab-validated across external public datasets, but has NOT yet been tested on live local Nigerian or client plant data. The current goal is a $0, read-only 4-to-6-week Field Viability Pilot to prove viability in a real operating environment before commercial release."
+  },
+  "team_and_governance": {
+    "principal_researcher": "Saviour (Ufuoma) Amlasawole (Founder & Systems Build Lead)",
+    "invited_collaborators": [
+      "Victoria Ayinla Saviour (Validation & Quality Assurance)",
+      "Daniel Amlasawole (Business, Product & Evidence Governance)",
+      "Blessing Obakpololo Amlasawole (Verification, Controls & Provenance)"
+    ],
+    "governance_model": "Strict separation of duties: system builders never grade or sign off on their own validation results. All public files are cryptographically sealed in public/MANIFEST.sha256."
+  },
+  "architecture_facts": {
+    "is_lstm_autoencoder_used": false,
+    "actual_v5_architecture": "53-feature Dual-Track Signal Physics front-end (38 Track 1A CPW/COT/CSC/Autogram/TKEO + 15 Track 1B unwhitened vibration + Hilbert envelope) paired with pure-NumPy/SciPy tabular learners (P2 Newton-GBDT primary zero-pickle scorer + RBF-KRR cross-check), split-conformal false-alarm gating (<= 5% target), and Ledoit-Wolf Mahalanobis + Weibull EVT open-set novelty detection.",
+    "runtime_and_security": {
+      "dependencies": "100% pure Python + NumPy + SciPy for v5 inference (zero PyTorch, zero TensorFlow, zero pickle, zero cloud dependency).",
+      "wdac_safe": true,
+      "plc_write_authority": "None (strictly read-only advisory software; zero relay-trip or PLC write functions).",
+      "cpu_inference_latency_ms": 136.11,
+      "scada_ingestion_speed": "234.9 MB (2,000,000 rows) ingested in 1.94 seconds on local CPU (Gate_T1)."
+    }
+  },
+  "verified_benchmark_results": {
+    "v5_rotating_machinery_track": {
+      "source_file": "public/evidence/v5_patched_metrics.json",
+      "total_real_recordings": 2230,
+      "synthetic_rows": 0,
+      "qa_gates_passed": "5/5 Hard-Stop Anti-Bias QA Gates PASS (COT +10.14 dB, CPW 230x lift, 1,000x gain diff 7.70e-11, zero-pickle reload diff 0.0, 30-draw label permutation mean AUC 0.4848)",
+      "bugs_found_and_fixed_in_v5_audit": 7,
+      "E1_HUST_Ottawa_Base": {
+        "n_total": 159,
+        "n_healthy": 27,
+        "best_pipeline": "P1 Hybrid KRR+ET",
+        "oof_healthy_far": "3.70% (1/27)",
+        "oof_roc_auc": 0.9823,
+        "fault_recall": "87.88%"
+      },
+      "E2_MAFAULDA_8Channel_Quarantined": {
+        "n_total": 1951,
+        "n_healthy": 49,
+        "best_pipeline": "P3 Rank-KRR",
+        "oof_healthy_far": "2.04% (1/49)",
+        "oof_roc_auc": 0.9997,
+        "fault_recall": "100.0% (1,902/1,902)"
+      },
+      "E3_Expanded_Real_Pool_HUST_Ottawa_XJTU": {
+        "n_total": 279,
+        "n_healthy": 87,
+        "physical_bearings": 24,
+        "best_pipeline": "P2 Newton-GBDT",
+        "oof_healthy_far": "1.15% (1/87; 95% CI 0.03% to 6.24%)",
+        "physical_bearing_far": "4.17% (1/24)",
+        "oof_roc_auc": 0.9658,
+        "fault_recall": "82.29%"
+      },
+      "E7_OpenSet_Unseen_Fault_Types": {
+        "imbalance_openset_auroc": 0.9235,
+        "horizontal_misalignment_openset_auroc": 0.857,
+        "binary_alarm_recall_on_both": "100.0%"
+      },
+      "production_field_readiness_p2_zero_pickle": {
+        "source_file": "public/evidence/v5_field_readiness_verification.json",
+        "oof_roc_auc": 0.9702,
+        "oof_far": "4.60%",
+        "oof_recall": "91.67%",
+        "latency_ms": 136.11,
+        "sensor_fault_guards": "4/4 PASS (flatline, short window, NaN dropout, rail clipping -> SENSOR_FAULT)"
+      }
+    },
+    "unseen_scada_batch_track": {
+      "source_file": "public/evidence/UNSEEN_BATCH_VALIDATION_SUMMARY.md",
+      "files_passed": "40/40 unseen files",
+      "raw_rows_processed": 269351,
+      "elapsed_seconds": 16.98,
+      "datasets": [
+        "NASA C-MAPSS Gas Turbine",
+        "SKAB Water Loop Valve & Pump",
+        "Kaggle Municipal Water Pump (52 sensors)",
+        "UCI SECOM Manufacturing NaN Stress Test"
+      ]
+    }
+  },
+  "datasets_used_vs_reserved_for_blind_testing": {
+    "used_in_v5_training_and_cv": [
+      "HUST Bearing Dataset (99 real .mat recordings, 51.2 kHz)",
+      "University of Ottawa Bearing Dataset (60 real .mat recordings, time-varying speed)",
+      "XJTU-SY Run-to-Failure Bearing Dataset (120 pooled snapshots + 15 RTF bearings, 25.6 kHz)",
+      "MAFAULDA Machinery Fault Database (1,951 real 8-channel .csv recordings, 50 kHz, quarantined separate benchmark)"
+    ],
+    "reserved_for_blind_unseen_v5_testing": [
+      "CWRU Bearing Dataset (12 kHz & 48 kHz)",
+      "NASA IMS Bearing Run-to-Failure (20 kHz)",
+      "Paderborn University PU Bearing Dataset (64 kHz vibration + current)",
+      "PRONOSTIA / FEMTO-ST IEEE PHM 2012 (25.6 kHz)",
+      "MFPT Bearing Dataset (48.8 / 97.6 kHz)"
+    ]
+  },
+  "honest_bottlenecks_and_limitations": [
+    "Primary bottleneck: Zero live local Nigerian plant recordings tested yet; all current accuracy proof is on external public benchmarks.",
+    "High-frequency v5 bearing physics requires >= 10 kHz accelerometer exports; sites with 1-minute SCADA tags use the lower-resolution SCADA replay track.",
+    "Unseen physical machines benefit from 10 to 30 local healthy baseline runs (Site-Baseline Calibration) to guarantee <= 5% FAR without retraining.",
+    "Phase 1 uses offline file drops (CSV/MAT/TXT/WAV/Excel); live read-only OPC-UA/Modbus streaming is planned for APSENS v2.",
+    "Read-only advisory only: APSENS does not replace API 670 millisecond hardware trip relays (such as Bently Nevada 3500)."
+  ],
+  "strict_do_not_claim_guardrails": [
+    "DO NOT claim APSENS is already deployed in a live oil and gas flowstation or power plant.",
+    "DO NOT claim realized client ROI; all financial ROI figures (6.8x to 17.3x) are SIMULATED models pending live trial verification.",
+    "DO NOT claim third-party ISO certification; APSENS follows ISO 13374 / ISO 20816-3 / ISO 8000 engineering structures.",
+    "DO NOT claim APSENS uses an LSTM Autoencoder or deep cloud GPU models.",
+    "DO NOT claim APSENS can trip a turbine or write commands to a PLC."
+  ],
+  "commercial_model_conditional_post_viability": {
+    "pilot_cost": "$0 (NGN 0) for 4-to-6-week read-only Shadow-Mode Field Viability Pilot",
+    "target_post_viability_retainer_power_50hz": "$1,200/month (NGN 1.68M/mo at 1,400 NGN/USD)",
+    "target_post_viability_retainer_oil_gas": "$1,500/month (NGN 2.10M/mo at 1,400 NGN/USD)",
+    "alternative_value_share": "5% to 8% of verified avoided trip loss"
+  },
+  "v2_roadmap_summary": {
+    "source_file": "public/evidence/APSENS_V2_COMPETITIVE_GAP_AND_ROADMAP.json",
+    "priority_additions": [
+      "Read-only OPC-UA (asyncua) & Modbus TCP (pymodbus) poller + optional MQTT Sparkplug B",
+      "HMAC-signed CMMS / Email / WhatsApp / Teams Webhook Dispatcher (SAP PM, IBM Maximo, Odoo, OpenMAINT, n8n)",
+      "Bearing Fault Frequency (BPFO, BPFI, BSF, FTF) Catalog Pinpointer on top of v5 Hilbert envelope physics",
+      "Multi-site DuckDB/TimescaleDB + Grafana fleet dashboard pack",
+      "ISO 18436 certified vibration analyst human-in-the-loop review workflow"
+    ]
+  }
+}
