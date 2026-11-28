@@ -5,7 +5,7 @@
 ---
 
 ## 1. Honest Maturity & Current Goal
-- **Product:** APSENS (Adaptive Problem Solving Experiential Navigation System) by **VLTHR Lab** (`https://vlthrlab.app`).
+- **Product:** APSENS (Autonomous Predictive SENSing) by **VLTHR Lab** (`https://vlthrlab.app`).
 - **Status:** **`BUILT_SYSTEM` (Ongoing Research Prototype, NOT yet a final commercial product).**
 - **Primary Bottleneck:** Extensively validated on external public benchmarks, but **not yet tested on live local Nigerian Oil & Gas or Power plant recordings**.
 - **Goal of Industry Partnership:** Run a **$0, read-only 4-to-6-week Shadow-Mode Field Viability Pilot** to verify local performance before any commercial release.

@@ -3,7 +3,7 @@
   "purpose": "Single authoritative, data-only fact sheet for an AI-assisted presenter answering live industry questions strictly from verified repository evidence.",
   "generated_utc": "2026-11-28T18:50:00+00:00",
   "product_identity": {
-    "name": "APSENS (Adaptive Problem Solving Experiential Navigation System)",
+    "name": "APSENS (Autonomous Predictive SENSing)",
     "organization": "VLTHR Lab (https://vlthrlab.app | vlthrlabs@gmail.com)",
     "public_repository": "https://github.com/vlthrlabs/VLTHRLAB-MADS-APSENS",
     "maturity_grade": "BUILT_SYSTEM (Ongoing Research Prototype - NOT yet a final commercial product)",

@@ -1,6 +1,6 @@
 # CEO Executive Brief: APSENS Proposed KPIs, Problem Statement, Buyers & Commercial Economics
 
-**Product:** APSENS (*Adaptive Problem Solving Experiential Navigation System*)
+**Product:** APSENS (*Autonomous Predictive SENSing*)
 **Authored By:** VLTHR Lab ([vlthrlab.app](https://vlthrlab.app) | `vlthrlabs@gmail.com`)
 **Primary Author & Product/KPI Owner:** Daniel Amlasawole (Head of Business, Product & Evidence Governance)
 **Technical & Verification Contributors:** Saviour (Ufuoma) Amlasawole (Systems Build Lead), Victoria Ayinla Saviour (Head of Validation & Tools), and Blessing Obakpololo Amlasawole (Head of Verification, Controls & Provenance)
@@ -28,7 +28,7 @@ Industrial facilities do not suffer from a shortage of dashboards or Excel chart
 | KPI Category | KPI Name | Target Threshold | Current Lab Status | Evidence Class |
 | :--- | :--- | :--- | :--- | :--- |
 | **Engineering / Lead Time** | Early Detection Lead Time Before Failure | `>= 56.0 hours` (beats spare-parts & crew mobilization window) | `>= 56.0h` achieved across held-out benchmarks (`Gate_T4`) | `BENCHMARK_MEASURED` |
-| **Engineering / Detection** | Blind Held-Out Fault Recall & ROC-AUC | Recall `>= 90%`, ROC-AUC `>= 0.90` | Passing `Gate_T4` | `BENCHMARK_MEASURED` |
+| **Engineering / Detection** | Blind Held-Out Fault Recall & ROC-AUC | Recall `>= 90%`, ROC-AUC `>= 0.95` (v5 rotating track) | Legacy SCADA `Gate_T4`: `100%` recall, `0.8654` AUC, `28.57%` multi-class diag (`FAIL` -> motivated v5); **v5 Rotating Track: `0.966-0.9997` OOF ROC-AUC, `1.15%-3.70%` FAR (`PASS`)** | `BENCHMARK_MEASURED` |
 | **Engineering / Root Cause** | Multi-Equipment Mechanism Classification Accuracy | `>= 85%` across 7 equipment classes & 18 mechanisms | **18/18 (`100%`)** directional precedence (`Gate_T2`) | `BENCHMARK_MEASURED` |
 | **Operational / Noise** | False Alarm Rate on Healthy Load Shifts & Startups (`M1`/`M6`) | `<= 1` false alarm per asset per day (`0` during startup/standby) | **0 false alarms** across 120 transitions; `4/4` startups blanked (`Gate_T3`) | `BENCHMARK_MEASURED` |
 | **Operational / Sensor** | Sensor-vs-Machine Disambiguation (`M3`) | Isolate single-channel transmitter wire breaks before teardown | Single-channel `+45 sigma` spike isolated cleanly (`Gate_T3`) | `BENCHMARK_MEASURED` |

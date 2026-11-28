@@ -1,6 +1,6 @@
 # APSENS Public Evidence & Reproducibility Package (VLTHR Lab)
 
-**Product:** APSENS (Adaptive Problem Solving Experiential Navigation System)
+**Product:** APSENS (Autonomous Predictive SENSing)
 **Authored By:** VLTHR Lab ([vlthrlab.app](https://vlthrlab.app) | `vlthrlabs@gmail.com`)
 **Current Maturity Grade:** `BUILT_SYSTEM` (Lab-verified software; awaiting live 4-to-6-week client facility trial for `PROVEN_RESULT`)
 **Latest Verified Run ID:** `RUN_20261119_132957_7gate_validation` (`PARTIAL`)
